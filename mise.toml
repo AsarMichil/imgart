@@ -1,0 +1,52 @@
+min_version = "2026.2.5"
+
+[env]
+# Project information
+PROJECT_NAME = "{{ config_root | basename }}"
+
+# Build directory
+BUILD_DIR = "{{ config_root }}/build"
+
+[tools]
+# Install CMake and make
+cmake = "latest"
+make = "latest"
+
+[tasks.configure]
+description = "Configure the project with CMake"
+run = "mkdir -p $BUILD_DIR && cd $BUILD_DIR && cmake .."
+
+[tasks.debug-configure]
+description = "Configure the project with CMake in Debug mode"
+run = "mkdir -p $BUILD_DIR && cd $BUILD_DIR && cmake -DCMAKE_BUILD_TYPE=Debug .."
+
+[tasks.debug]
+description = "Configure and build in Debug mode with AddressSanitizer"
+run = "cd $BUILD_DIR && cmake -DCMAKE_BUILD_TYPE=Debug .. && make"
+
+[tasks.build]
+description = "Build the project"
+alias = "b"
+run = "cd $BUILD_DIR && make"
+
+[tasks.clean]
+description = "Clean the build directory"
+alias = "c"
+run = "rm -rf $BUILD_DIR"
+
+[tasks.run]
+alias = "r"
+description = "Run the application"
+run = "$BUILD_DIR/bin/imgart"
+
+[tasks.test]
+description = "Build and run tests"
+alias = "t"
+run = "cd $BUILD_DIR && make test"
+
+[tasks.info]
+description = "Print project information"
+run = '''
+echo "Project: $PROJECT_NAME"
+echo "Build Directory: $BUILD_DIR"
+'''
